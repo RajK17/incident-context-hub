@@ -1,0 +1,56 @@
+{
+  "name": "incident-context-hub-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "seed": "node scripts/seed.js",
+    "simulate": "node scripts/simulate.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {},
+    "setupFiles": [
+      "<rootDir>/tests/helpers/env.js"
+    ],
+    "testTimeout": 30000,
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "coverageThreshold": {
+      "./src/services/": {
+        "lines": 70,
+        "statements": 70,
+        "functions": 70,
+        "branches": 70
+      }
+    }
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "8.24.15",
+    "node-cron": "4.6.0",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "mongodb-memory-server": "12.1.0",
+    "nodemon": "3.1.14",
+    "supertest": "7.3.2"
+  }
+}

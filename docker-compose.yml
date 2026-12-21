@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+  api:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/incident_context_hub
+      CLIENT_ORIGIN: http://localhost:8080
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+  client:
+    build: ./client
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+volumes:
+  mongo-data:

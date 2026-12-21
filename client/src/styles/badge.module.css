@@ -1,0 +1,22 @@
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #e4e7ec;
+}
+.critical,
+.open {
+  background: #fecdca;
+}
+.high {
+  background: #fedf89;
+}
+.medium,
+.acknowledged {
+  background: #fef0c7;
+}
+.low,
+.resolved {
+  background: #d1fadf;
+}

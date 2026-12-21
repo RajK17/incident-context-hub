@@ -1,0 +1,22 @@
+{
+  "name": "incident-context-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "seed": "npm run seed --prefix server",
+    "simulate": "npm run simulate --prefix server --"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3"
+  }
+}
