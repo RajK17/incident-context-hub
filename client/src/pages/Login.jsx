@@ -41,6 +41,7 @@ export default function Login() {
       <button type="submit" disabled={busy}>
         Sign in
       </button>
+      <p className="muted">Demo access: visitor@example.com / Visitor-pass-2026</p>
     </form>
   );
 }

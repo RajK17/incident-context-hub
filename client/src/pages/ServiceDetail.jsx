@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/index.js';
 import EmptyState from '../components/EmptyState.jsx';
 import ErrorBanner from '../components/ErrorBanner.jsx';
@@ -39,6 +39,7 @@ function Deploys({ deploys }) {
 export default function ServiceDetail() {
   const { id } = useParams();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const load = useCallback(async () => {
     const [service, impact, deploys, all] = await Promise.all([
       api.service(id),
@@ -48,7 +49,9 @@ export default function ServiceDetail() {
     ]);
     return { service, impact, deploys, all };
   }, [id]);
-  const { data, error, loading, reload } = useAsync(load);
+  const { data, error, loading } = useAsync(load);
+  const onSaved = () =>
+    navigate('/services', { state: { notice: `Changes to ${data.service.displayName} saved.` } });
 
   if (loading) return <Spinner />;
   if (!data) return <ErrorBanner message={error} />;
@@ -78,7 +81,7 @@ export default function ServiceDetail() {
       <h2>Recent deploys</h2>
       <Deploys deploys={deploys} />
       {user.role === 'admin' && (
-        <ServiceForm key={service._id} service={service} allServices={all} onSaved={reload} />
+        <ServiceForm key={service._id} service={service} allServices={all} onSaved={onSaved} />
       )}
     </>
   );

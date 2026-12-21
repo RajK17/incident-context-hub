@@ -21,21 +21,28 @@ if (env.NODE_ENV === 'production') {
 }
 
 const password = process.env.SEED_PASSWORD ?? 'Demo-pass-123';
+// Shared demo login for visitors. A responder: can work incidents but not edit services.
+const visitorPassword = process.env.VISITOR_PASSWORD ?? 'Visitor-pass-2026';
+const webUrl = env.CLIENT_ORIGIN.split(',')[0];
 const now = new Date();
 const minutesAgo = (minutes) => addMinutes(now, -minutes);
 
 async function seedPeople() {
-  const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
-  const person = (name, role) => ({
+  const [passwordHash, visitorHash] = await Promise.all(
+    [password, visitorPassword].map((value) => bcrypt.hash(value, BCRYPT_COST)),
+  );
+  const person = (name, login, role, hash = passwordHash) => ({
     name,
     role,
-    email: `${name.toLowerCase()}@example.com`,
-    passwordHash,
+    email: `${login}@example.com`,
+    passwordHash: hash,
   });
   const [admin, rita, sam] = await User.create([
-    person('Admin', 'admin'),
-    person('Rita', 'responder'),
-    person('Sam', 'responder'),
+    person('Alex Morgan', 'admin', 'admin'),
+    person('Rita Sharma', 'rita', 'responder'),
+    person('Sam Wilson', 'sam', 'responder'),
+    // Deliberately in no on-call chain, so escalation never assigns incidents to a visitor.
+    person('Guest Visitor', 'visitor', 'responder', visitorHash),
   ]);
   const [payments, platform] = await Team.create([
     { name: 'Payments', oncallUserIds: [rita._id, sam._id] },
@@ -68,7 +75,7 @@ async function seedServices(people) {
       tier,
       teamId: people[teamKey]._id,
       ownerUserId: owner._id,
-      runbookUrl: `https://runbooks.example.com/${name}`,
+      runbookUrl: `${webUrl}/runbooks/${name}`,
       dependsOn: dependencies.map((dependency) => byName.get(dependency)._id),
     });
     byName.set(name, service);
@@ -114,8 +121,14 @@ const HISTORY = [
   ['search-api', 'SearchIndexLag', 'low', 2],
 ];
 
+/** Older copies of HISTORY, so the incident list has more than one page. */
+const OLDER = Array.from({ length: 20 }, (_, i) => {
+  const [name, alertName, severity] = HISTORY[i % HISTORY.length];
+  return [name, alertName, severity, 20 + i];
+});
+
 async function seedHistory(services, people) {
-  for (const [name, alertName, severity, days] of HISTORY) {
+  for (const [name, alertName, severity, days] of [...HISTORY, ...OLDER]) {
     const startedAt = minutesAgo(days * 1440);
     const resolvedAt = addMinutes(startedAt, 35);
     const incident = await Incident.create({
@@ -152,7 +165,8 @@ const services = await seedServices(people);
 await seedDeploys(services);
 await seedHistory(services, people);
 console.log(
-  `Seeded 3 users, 2 teams, ${services.size} services, ${DEPLOYS.length} deploys, ${HISTORY.length} incidents.`,
+  `Seeded 4 users, 2 teams, ${services.size} services, ${DEPLOYS.length} deploys, ${HISTORY.length + OLDER.length} incidents.`,
 );
 console.log(`Sign in as admin@example.com or rita@example.com with password ${password}`);
+console.log(`Visitor login: visitor@example.com with password ${visitorPassword}`);
 await disconnectDb();

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api/index.js';
 import EmptyState from '../components/EmptyState.jsx';
 import ErrorBanner from '../components/ErrorBanner.jsx';
@@ -7,10 +7,16 @@ import { useAsync } from '../hooks/useAsync.js';
 
 export default function Services() {
   const { data, error, loading } = useAsync(api.services);
+  const notice = useLocation().state?.notice;
 
   return (
     <>
       <h1>Services</h1>
+      {notice && (
+        <p role="status" className="success">
+          {notice}
+        </p>
+      )}
       <ErrorBanner message={error} />
       {loading && <Spinner />}
       {data?.length === 0 && <EmptyState>No services yet.</EmptyState>}

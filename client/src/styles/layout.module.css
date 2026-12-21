@@ -12,8 +12,31 @@
   gap: 1rem;
   flex: 1;
 }
-.user {
+.profile {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.name,
+.role {
+  display: block;
+  line-height: 1.2;
+}
+.role {
   color: #667085;
+  font-size: 0.8rem;
+  text-transform: capitalize;
 }
 .main {
   max-width: 70rem;

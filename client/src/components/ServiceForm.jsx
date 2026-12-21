@@ -15,7 +15,7 @@ export default function ServiceForm({ service, allServices, onSaved }) {
     setError(null);
     try {
       await api.updateService(service._id, { runbookUrl, tier: Number(tier), dependsOn });
-      await onSaved();
+      onSaved();
     } catch (failure) {
       setError(errorMessage(failure));
     }
