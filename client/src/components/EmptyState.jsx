@@ -1,3 +1,3 @@
 export default function EmptyState({ children }) {
-  return <p className="muted">{children}</p>;
+  return <p className="empty">{children}</p>;
 }

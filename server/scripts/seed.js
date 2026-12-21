@@ -38,9 +38,10 @@ async function seedPeople() {
     passwordHash: hash,
   });
   const [admin, rita, sam] = await User.create([
-    person('Alex Morgan', 'admin', 'admin'),
+    person('Priya Nair', 'admin', 'admin'),
     person('Rita Sharma', 'rita', 'responder'),
-    person('Sam Wilson', 'sam', 'responder'),
+    person('Sameer Patil', 'sam', 'responder'),
+    person('Rajwardhan Kadam', 'rajwardhan', 'admin'),
     // Deliberately in no on-call chain, so escalation never assigns incidents to a visitor.
     person('Guest Visitor', 'visitor', 'responder', visitorHash),
   ]);
@@ -165,7 +166,7 @@ const services = await seedServices(people);
 await seedDeploys(services);
 await seedHistory(services, people);
 console.log(
-  `Seeded 4 users, 2 teams, ${services.size} services, ${DEPLOYS.length} deploys, ${HISTORY.length + OLDER.length} incidents.`,
+  `Seeded 5 users, 2 teams, ${services.size} services, ${DEPLOYS.length} deploys, ${HISTORY.length + OLDER.length} incidents.`,
 );
 console.log(`Sign in as admin@example.com or rita@example.com with password ${password}`);
 console.log(`Visitor login: visitor@example.com with password ${visitorPassword}`);

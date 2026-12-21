@@ -1,72 +1,188 @@
+/* Design tokens: flat navy and one blue accent on a light background. */
 :root {
-  font-family: system-ui, sans-serif;
-  color: #1d2430;
-  background: #f5f6f8;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --accent: #0369a1;
+  --accent-dark: #075985;
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --line-strong: #94a3b8;
+  --danger: #b91c1c;
+  --ok: #166534;
+  --radius: 6px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+* {
+  box-sizing: border-box;
 }
 body {
   margin: 0;
+  overflow-wrap: break-word;
 }
 h1 {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
 }
 h2 {
-  font-size: 1.1rem;
-  margin-top: 2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ink);
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  margin: 0.75rem 0;
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
-th,
-td {
-  text-align: left;
-  padding: 0.5rem;
-  border-bottom: 1px solid #e3e6ea;
-  vertical-align: top;
+a:hover {
+  color: var(--accent-dark);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 input,
 select,
 button {
   font: inherit;
-  padding: 0.35rem 0.6rem;
+  color: inherit;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+input[type='checkbox'] {
+  min-height: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+button {
+  font-weight: 500;
+  cursor: pointer;
+}
+button:hover:enabled {
+  border-color: var(--ink);
+}
+button:disabled {
+  cursor: not-allowed;
+  color: var(--line-strong);
+  border-color: var(--line);
+}
+button.primary:enabled,
+button[type='submit']:enabled {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+button.primary:hover:enabled,
+button[type='submit']:hover:enabled {
+  background: var(--accent-dark);
 }
 label {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0.75rem 0;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: #f1f5f9;
+}
+tbody tr:hover {
+  background: #f1f5f9;
 }
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
-  margin: 0.5rem 0;
+  margin: 0.75rem 0;
+}
+.row input {
+  flex: 1;
+  min-width: 12rem;
+  max-width: 22rem;
 }
 .card {
-  background: #fff;
-  border: 1px solid #e3e6ea;
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 1.25rem;
 }
 .narrow {
-  max-width: 22rem;
-  margin: 4rem auto;
+  max-width: 24rem;
+  margin: 10vh auto;
 }
 .muted {
-  color: #667085;
+  color: var(--ink-soft);
 }
+.error,
 .success {
-  color: #067647;
-  background: #ecfdf3;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid;
+  background: var(--surface);
 }
 .error {
-  color: #b42318;
-  background: #fef3f2;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  color: var(--danger);
+}
+.success {
+  color: var(--ok);
+}
+.empty {
+  padding: 1rem;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* Narrow screens: each table row becomes a labelled block instead of scrolling sideways. */
+@media (max-width: 640px) {
+  table.stack,
+  .stack tbody,
+  .stack tr,
+  .stack td {
+    display: block;
+  }
+  .stack thead {
+    display: none;
+  }
+  .stack tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack td {
+    border: 0;
+    padding: 0.2rem 0.75rem;
+  }
+  .stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
 }

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { api } from '../api/index.js';
+import styles from '../styles/detail.module.css';
 import { useAsync } from '../hooks/useAsync.js';
 import CopyContextButton from './CopyContextButton.jsx';
 import ErrorBanner from './ErrorBanner.jsx';
@@ -18,10 +19,10 @@ export default function ContextPreview({ incidentId }) {
         records (about {data.rawTokenEstimate}). {data.omittedCount} items left out.
       </p>
       <CopyContextButton incidentId={incidentId} />
-      <table>
+      <table className="stack">
         <thead>
           <tr>
-            <th>Score</th>
+            <th className={styles.score}>Score</th>
             <th>Type</th>
             <th>Detail</th>
             <th>Why included</th>
@@ -30,10 +31,14 @@ export default function ContextPreview({ incidentId }) {
         <tbody>
           {data.items.map((item, index) => (
             <tr key={index}>
-              <td>{item.score.toFixed(2)}</td>
-              <td>{item.type}</td>
+              <td className={styles.score} data-label="Score">
+                {item.score.toFixed(2)}
+              </td>
+              <td className={styles.type}>{item.type.replace('_', ' ')}</td>
               <td>{item.text}</td>
-              <td className="muted">{item.reason}</td>
+              <td className="muted" data-label="Why">
+                {item.reason}
+              </td>
             </tr>
           ))}
         </tbody>

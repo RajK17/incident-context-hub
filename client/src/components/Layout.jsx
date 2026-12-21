@@ -14,7 +14,7 @@ export default function Layout() {
   return (
     <>
       <header className={styles.header}>
-        <strong>Incident Context Hub</strong>
+        <strong className={styles.brand}>Incident Context Hub</strong>
         <nav className={styles.nav}>
           <NavLink to="/">Incidents</NavLink>
           <NavLink to="/services">Services</NavLink>
@@ -28,7 +28,7 @@ export default function Layout() {
             <span className={styles.role}>{user.role}</span>
           </span>
         </div>
-        <button type="button" onClick={logout}>
+        <button type="button" className={styles.signOut} onClick={logout}>
           Sign out
         </button>
       </header>

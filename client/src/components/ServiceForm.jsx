@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { errorMessage } from '../api/client.js';
 import { api } from '../api/index.js';
+import styles from '../styles/detail.module.css';
 import ErrorBanner from './ErrorBanner.jsx';
 
 /** Admin-only editor. The server enforces the role; hiding the form is just for clarity. */
@@ -9,6 +10,9 @@ export default function ServiceForm({ service, allServices, onSaved }) {
   const [tier, setTier] = useState(service.tier);
   const [dependsOn, setDependsOn] = useState(service.dependsOn.map((d) => d._id));
   const [error, setError] = useState(null);
+
+  const toggle = (id) =>
+    setDependsOn((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
   async function submit(event) {
     event.preventDefault();
@@ -37,22 +41,21 @@ export default function ServiceForm({ service, allServices, onSaved }) {
           <option>3</option>
         </select>
       </label>
-      <label>
-        Depends on
-        <select
-          multiple
-          value={dependsOn}
-          onChange={(e) => setDependsOn([...e.target.selectedOptions].map((o) => o.value))}
-        >
-          {allServices
-            .filter((other) => other._id !== service._id)
-            .map((other) => (
-              <option key={other._id} value={other._id}>
-                {other.name}
-              </option>
-            ))}
-        </select>
-      </label>
+      <fieldset className={styles.checks}>
+        <legend>Depends on</legend>
+        {allServices
+          .filter((other) => other._id !== service._id)
+          .map((other) => (
+            <label key={other._id}>
+              <input
+                type="checkbox"
+                checked={dependsOn.includes(other._id)}
+                onChange={() => toggle(other._id)}
+              />
+              {other.name}
+            </label>
+          ))}
+      </fieldset>
       <button type="submit">Save</button>
     </form>
   );

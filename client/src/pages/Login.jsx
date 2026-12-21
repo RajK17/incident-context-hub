@@ -28,7 +28,8 @@ export default function Login() {
 
   return (
     <form onSubmit={submit} className="card narrow">
-      <h1>Sign in</h1>
+      <h1>Incident Context Hub</h1>
+      <p className="muted">Sign in to see open incidents and their context.</p>
       <ErrorBanner message={error} />
       <label>
         Email
@@ -41,7 +42,11 @@ export default function Login() {
       <button type="submit" disabled={busy}>
         Sign in
       </button>
-      <p className="muted">Demo access: visitor@example.com / Visitor-pass-2026</p>
+      <p className="muted">
+        Demo email: visitor@example.com
+        <br />
+        Demo password: Visitor-pass-2026
+      </p>
     </form>
   );
 }

@@ -21,7 +21,7 @@ export default function Services() {
       {loading && <Spinner />}
       {data?.length === 0 && <EmptyState>No services yet.</EmptyState>}
       {data?.length > 0 && (
-        <table>
+        <table className="stack">
           <thead>
             <tr>
               <th>Service</th>
@@ -37,18 +37,25 @@ export default function Services() {
                 <td>
                   <Link to={`/services/${service._id}`}>{service.displayName}</Link>
                 </td>
-                <td>{service.tier}</td>
-                <td>{service.ownerUserId?.name ?? 'none'}</td>
-                <td>
+                <td data-label="Tier">{service.tier}</td>
+                <td data-label="Owner">{service.ownerUserId?.name ?? 'none'}</td>
+                <td data-label="Runbook">
                   {service.runbookUrl ? (
-                    <a href={service.runbookUrl} target="_blank" rel="noreferrer">
+                    <a
+                      aria-label={`Open runbook for ${service.displayName}`}
+                      href={service.runbookUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       open
                     </a>
                   ) : (
                     'none'
                   )}
                 </td>
-                <td>{service.dependsOn.map((d) => d.name).join(', ') || 'nothing'}</td>
+                <td data-label="Depends on">
+                  {service.dependsOn.map((d) => d.name).join(', ') || 'nothing'}
+                </td>
               </tr>
             ))}
           </tbody>

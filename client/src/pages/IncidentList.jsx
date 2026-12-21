@@ -44,18 +44,18 @@ function Filters({ filters, onChange }) {
 function IncidentRow({ incident }) {
   return (
     <tr>
-      <td>
+      <td data-label="Severity">
         <SeverityBadge severity={incident.severity} />
       </td>
       <td>
         <Link to={`/incidents/${incident._id}`}>{incident.title}</Link>
         {incident.unmapped && <span className="muted"> (unmapped service)</span>}
       </td>
-      <td>
+      <td data-label="Status">
         <StatusBadge status={incident.status} />
       </td>
-      <td>{incident.alertCount}</td>
-      <td>{age(incident.firstAlertAt)}</td>
+      <td data-label="Alerts">{incident.alertCount}</td>
+      <td data-label="Age">{age(incident.firstAlertAt)}</td>
     </tr>
   );
 }
@@ -87,10 +87,14 @@ export default function IncidentList() {
       <Filters filters={filters} onChange={setFilters} />
       <ErrorBanner message={error} />
       {loading && <Spinner />}
-      {data?.data.length === 0 && <EmptyState>No incidents match.</EmptyState>}
+      {data?.data.length === 0 && (
+        <EmptyState>
+          No incidents match. Change the filters, or send alerts with the simulator.
+        </EmptyState>
+      )}
       {data?.data.length > 0 && (
         <>
-          <table>
+          <table className="stack">
             <thead>
               <tr>
                 <th>Severity</th>

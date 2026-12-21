@@ -7,6 +7,7 @@ import Spinner from '../components/Spinner.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import Timeline from '../components/Timeline.jsx';
 import { useIncident } from '../hooks/useIncident.js';
+import styles from '../styles/detail.module.css';
 
 function NoteForm({ onAdd }) {
   const [message, setMessage] = useState('');
@@ -31,21 +32,43 @@ function NoteForm({ onAdd }) {
   );
 }
 
-function AlertTable({ alerts }) {
+function AlertTable({ alerts, total }) {
   return (
-    <table>
-      <tbody>
-        {alerts.slice(0, 20).map((alert) => (
-          <tr key={alert._id}>
-            <td>{new Date(alert.receivedAt).toLocaleTimeString()}</td>
-            <td>
-              <SeverityBadge severity={alert.severity} />
-            </td>
-            <td>{alert.summary || alert.alertName}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <>
+      <p className="muted">
+        Showing {Math.min(alerts.length, 20)} of {total}.
+      </p>
+      <table className="stack">
+        <tbody>
+          {alerts.slice(0, 20).map((alert) => (
+            <tr key={alert._id}>
+              <td>{new Date(alert.receivedAt).toLocaleTimeString()}</td>
+              <td>
+                <SeverityBadge severity={alert.severity} />
+              </td>
+              <td>{alert.summary || alert.alertName}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+function Facts({ incident }) {
+  return (
+    <dl className={styles.facts}>
+      <dt>Service</dt>
+      <dd>{incident.serviceName}</dd>
+      <dt>Alerts</dt>
+      <dd>{incident.alertCount}</dd>
+      <dt>Assignee</dt>
+      <dd>{incident.assigneeUserId?.name ?? 'none'}</dd>
+      <dt>Escalation level</dt>
+      <dd>{incident.escalationLevel}</dd>
+      <dt>Started</dt>
+      <dd>{new Date(incident.firstAlertAt).toLocaleString()}</dd>
+    </dl>
   );
 }
 
@@ -62,14 +85,12 @@ export default function IncidentDetail() {
       <div className="row">
         <SeverityBadge severity={incident.severity} />
         <StatusBadge status={incident.status} />
-        <span>{incident.alertCount} alerts</span>
-        <span>Assignee: {incident.assigneeUserId?.name ?? 'none'}</span>
-        <span>Escalation level {incident.escalationLevel}</span>
       </div>
       <ErrorBanner message={actionError} />
-      <div className="row">
+      <div className={`row ${styles.actions}`}>
         <button
           type="button"
+          className="primary"
           disabled={incident.status !== 'open'}
           onClick={() => act('acknowledge')}
         >
@@ -83,14 +104,21 @@ export default function IncidentDetail() {
           Resolve
         </button>
       </div>
-      <h2>Context bundle</h2>
-      {/* Remounting on a new timeline entry refetches the bundle. */}
-      <ContextPreview key={incident.timeline.length} incidentId={id} />
-      <h2>Timeline</h2>
-      <Timeline events={incident.timeline} />
-      <NoteForm onAdd={addNote} />
-      <h2>Latest alerts</h2>
-      <AlertTable alerts={incident.alerts} />
+      <div className={styles.columns}>
+        <section>
+          <h2>Context bundle</h2>
+          <ContextPreview key={incident.timeline.length} incidentId={id} />
+          <h2>Latest alerts</h2>
+          <AlertTable alerts={incident.alerts} total={incident.alertCount} />
+        </section>
+        <aside>
+          <h2>Details</h2>
+          <Facts incident={incident} />
+          <h2>Timeline</h2>
+          <Timeline events={incident.timeline} />
+          <NoteForm onAdd={addNote} />
+        </aside>
+      </div>
     </>
   );
 }
