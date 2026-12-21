@@ -230,7 +230,6 @@ The incident page is shown at the top of this file.
 
 ![Sign in](screenshots/login.png)
 
-**On a phone:** table rows stack into labelled blocks.
 
 <img src="screenshots/phone.png" alt="Incident list on a phone" width="300">
 
