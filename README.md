@@ -231,7 +231,6 @@ The incident page is shown at the top of this file.
 ![Sign in](screenshots/login.png)
 
 
-<img src="screenshots/phone.png" alt="Incident list on a phone" width="300">
 
 ## Engineering decisions
 
